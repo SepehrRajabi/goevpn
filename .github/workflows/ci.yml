@@ -60,7 +60,7 @@ jobs:
           done
           open dist/GoeVPN.app
           sleep 5
-          pgrep -x GoeVPN
+          pgrep -x GoeVPN || { cat ~/Library/Logs/DiagnosticReports/GoeVPN*; exit 1; }
       - name: Tunnel, routes, DNS and background service
         run: |
           go test -c -o "$RUNNER_TEMP/root.test" ./internal/e2e

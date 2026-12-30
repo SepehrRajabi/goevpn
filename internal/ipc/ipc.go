@@ -20,7 +20,7 @@ const SocketPath = "/var/run/goevpn.sock"
 
 // Version is compared between app and helper; bump it on every release so the
 // app knows when to offer a helper update.
-const Version = "0.1.1"
+const Version = "0.1.2"
 
 const maxMessage = 256 << 10
 

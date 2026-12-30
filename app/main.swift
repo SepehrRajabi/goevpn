@@ -56,7 +56,7 @@ final class Command {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
-    private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    private var item: NSStatusItem!    // made after launch: before that, older systems abort
     private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
 
     private var watcher: Command?
@@ -69,6 +69,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var quitting = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         let menu = NSMenu()
         menu.delegate = self
         menu.autoenablesItems = false
@@ -339,7 +340,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 }
 
+let app = NSApplication.shared
 let delegate = AppDelegate()
-NSApplication.shared.delegate = delegate
-NSApplication.shared.setActivationPolicy(.accessory)
-NSApplication.shared.run()
+app.delegate = delegate
+app.setActivationPolicy(.accessory)
+app.run()

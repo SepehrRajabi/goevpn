@@ -1,6 +1,6 @@
 name: Release
 
-# Pushing a tag such as v0.1.1 tests, builds and publishes that version.
+# Pushing a tag such as v0.1.2 tests, builds and publishes that version.
 on:
   push:
     tags: ["v*"]
