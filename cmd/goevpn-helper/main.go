@@ -178,9 +178,16 @@ func install(uid int) error {
 	return fmt.Errorf("installed, but the service does not start, see %s: %w", logPath, err)
 }
 
-// stop ends a running helper, which disconnects on its way out.
+// stop ends a running helper, which disconnects on its way out. launchctl may
+// return before launchd is done, so wait until the service is gone.
 func stop() {
 	_ = launchctl("bootout", "system/"+label)
+	for range 40 {
+		if launchctl("print", "system/"+label) != nil {
+			return
+		}
+		time.Sleep(250 * time.Millisecond)
+	}
 }
 
 func uninstall() error {
