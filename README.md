@@ -1,12 +1,22 @@
 # GoeVPN
 
+[![CI](https://github.com/SepehrRajabi/goevpn/actions/workflows/ci.yml/badge.svg)](https://github.com/SepehrRajabi/goevpn/actions/workflows/ci.yml)
+
+> [!CAUTION]
+> This is a personal project. It is **not endorsed, supported or reviewed by the
+> University of Göttingen, GWDG or eduVPN**. Don't contact their support about
+> it. Use it at your own risk, and use the
+> [official eduVPN app](https://app.eduvpn.org/) if your Mac can run it.
+
 A menu bar app that connects to the University of Göttingen's eduVPN (GWDG) on
 Macs the official app no longer supports: macOS 12 and later, Intel and Apple
-Silicon. Unofficial; not supported by GWDG or eduVPN.
+Silicon.
 
 ## For the person using it
 
-1. Open `GoeVPN.dmg` and drag GoeVPN to Applications.
+1. Download `GoeVPN.dmg` from the
+   [latest release](https://github.com/SepehrRajabi/goevpn/releases/latest), open
+   it and drag GoeVPN to Applications.
 2. The first time, right-click GoeVPN, choose **Open**, then **Open** again.
    (On macOS 15 and later: open it once, then allow it under System Settings →
    Privacy & Security.)
@@ -38,7 +48,9 @@ This interrupts the internet connection for up to a second:
 
 Needs Go and the Xcode command line tools. The build uses Go 1.26 on purpose:
 programs built with 1.27 do not run on macOS 12. For a release, raise `Version`
-in `internal/ipc/ipc.go`; the app then updates its background service by itself.
+in `internal/ipc/ipc.go` and push a matching tag such as `v0.1.2`; GitHub then
+tests, builds and publishes it. The app updates its background service by itself
+after an update.
 
 ### How it works
 
@@ -59,3 +71,10 @@ in `internal/ipc/ipc.go`; the app then updates its background service by itself.
   with the tunnel interface, even if the helper crashes.
 - To the server it identifies as eduVPN's Linux client, whose login works
   without the official app.
+
+## License
+
+[MIT](LICENSE). The app contains other open source software, such as WireGuard
+and eduVPN's own library; their licenses are in the app under
+`Contents/Resources/Licenses.txt`. WireGuard is a registered trademark of
+Jason A. Donenfeld.

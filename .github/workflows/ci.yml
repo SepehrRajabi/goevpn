@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1" # new vulnerabilities appear without new commits
+  workflow_call: # used by the release workflow
+
+permissions:
+  contents: read
+
+env:
+  GOTOOLCHAIN: go1.26.12 # the last Go whose programs run on macOS 12
+
+jobs:
+  check:
+    name: vet and vulnerabilities
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.12"
+      - name: gofmt
+        run: test -z "$(gofmt -l cmd internal | tee /dev/stderr)"
+      - name: go mod tidy
+        run: go mod tidy -diff
+      - name: go vet
+        run: go vet ./...
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+  test:
+    name: test (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: Intel, os: macos-15-intel }
+          - { arch: Apple Silicon, os: macos-26 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.26.12"
+      - name: Tests
+        run: scripts/test.sh
+      - name: Build the app
+        run: scripts/build.sh
+      - name: Run the built programs
+        run: |
+          uname -m
+          for p in goevpn goevpn-helper; do
+            test "$(dist/GoeVPN.app/Contents/Helpers/$p version)" = "$(scripts/version.sh)"
+          done
+          open dist/GoeVPN.app
+          sleep 5
+          pgrep -x GoeVPN
+      - name: Tunnel, routes, DNS and background service
+        run: |
+          go test -c -o "$RUNNER_TEMP/root.test" ./internal/e2e
+          sudo scripts/root-test.sh "$RUNNER_TEMP/root.test" dist/GoeVPN.app/Contents/Helpers/goevpn-helper

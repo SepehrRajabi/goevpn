@@ -5,8 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # Go 1.26 is the last release whose programs run on macOS 12.
 export GOTOOLCHAIN=go1.26.12
-version=$(sed -n 's/^const Version = "\(.*\)"$/\1/p' internal/ipc/ipc.go)
-[ -n "$version" ]
+version=$(scripts/version.sh)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
@@ -33,6 +32,7 @@ for p in goevpn goevpn-helper; do
 	lipo -create "$work/$p-x86_64" "$work/$p-arm64" -output "$app/Contents/Helpers/$p"
 done
 sed "s/VERSION/$version/" app/Info.plist >"$app/Contents/Info.plist"
+scripts/licenses.sh >"$app/Contents/Resources/Licenses.txt"
 
 swiftc -swift-version 5 app/icon.swift -o "$work/icon"
 for s in 16 32 128 256 512; do
