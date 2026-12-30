@@ -1,0 +1,7 @@
+# Build output
+/dist/
+
+# Saved chat this project started from. Contains (expired) VPN keys.
+/alternatives to eduvpn*
+
+.DS_Store

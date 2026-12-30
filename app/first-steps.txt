@@ -1,0 +1,17 @@
+GoeVPN: first steps
+
+1. Drag GoeVPN onto the Applications folder next to it.
+2. Open Applications, right-click GoeVPN, choose "Open", then "Open" again.
+   A normal double-click does not work the first time, because the app is not
+   registered with Apple.
+   (macOS 15 or later: double-click it once, then allow it under
+   System Settings > Privacy & Security.)
+3. Choose "Set Up" and enter your Mac password. This is needed only once.
+4. Log in with your university account in the browser.
+
+GoeVPN then lives behind the shield icon in the menu bar at the top of the
+screen. The login lasts for some hours; after that, GoeVPN offers to connect
+again.
+
+Something is not working? Click the shield, choose "Copy Diagnostics" and send
+the text to whoever gave you this app. It contains no passwords.
